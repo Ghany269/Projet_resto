@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NARILER</title>
+
+
+
+    <style>
+        * {
+            font-family: Poppins;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        .pizza img {
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            width: 250px;
+        }
+
+        .pizza-b img {
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            width: 250px;
+        }
+
+        img:hover {
+            transform: scale(1.1);
+        }
+
+        body {
+            background: #1D1D1B;
+            margin: 0;
+            padding: 0;
+
+
+        }
+
+
+
+
+
+        .pizza {
+            display: flex;
+            width: 250px;
+            gap: 50%;
+            padding-top: 50px;
+            text-align: center;
+        }
+
+        .pizza-b {
+            display: flex;
+            width: 250px;
+            gap: 50%;
+            padding-top: 20px;
+            text-align: center;
+
+        }
+
+        .pizza-b h3 {
+            margin-bottom: 30px;
+        }
+
+        .pizza-b p {
+
+            margin-bottom: 40px;
+
+        }
+
+        h1 {
+            font-size: 60px;
+            color: gold;
+        }
+
+        h2 {
+            color: gold;
+
+        }
+
+        h3 {
+            color: gold;
+        }
+
+        p {
+            color: white;
+
+        }
+
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            justify-content: space-between;
+
+
+        }
+
+        .bi {
+
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(pexels-merkhat-amangeldinov-2301120-20313069.jpg);
+            background-position: center;
+            background-size: cover;
+            width: 100%;
+            height: 90px;
+
+        }
+
+
+        a {
+            color: white;
+            text-decoration: none;
+            margin-right: 30px;
+
+        }
+
+        a:hover {
+            color: gold;
+        }
+
+        .logo {
+            width: 160px;
+            margin-left: 10px;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            border-radius: 0px;
+            width: 150px;
+            z-index: 999;
+            flex-direction: column;
+            margin-top: 0px;
+
+
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: flex;
+        }
+
+        .dropdown-menu a {
+            padding: 12px 16px;
+            color: #1D1D1B;
+            text-decoration: none;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: E63946;
+            color: gold;
+
+        }
+
+        footer {
+            background-color: black;
+
+        }
+
+        .f {
+             gap: 8%;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+
+
+        }
+
+        .bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url(pexels-alleksana-7497253.jpg);
+            background-position: center;
+            background-size: cover;
+            width: 100%;
+            height: 30%;
+            animation: zoomBg 10s ease-in-out infinite alternate;
+
+        }
+
+        @keyframes zoomBg {
+            from {
+                background-size: 100%;
+            }
+
+            to {
+                background-size: 120%;
+            }
+        }
+
+        main {
+            margin-left: 20%;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .txt h1 {
+            position: relative;
+            animation: move 5s linear infinite;
+
+        }
+
+        @keyframes move {
+            from {
+                left: 100%;
+            }
+
+            to {
+                left: -100%;
+            }
+        }
+
+        .modale {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modale.active {
+            display: flex;
+        }
+
+        .modale-contenu {
+            background-color: #2E2E2E;
+            border-radius: 20px;
+            padding: 40px;
+            width: 420px;
+            position: relative;
+            box-shadow: 0px 0px 30px rgba(230, 57, 70, 0.3);
+        }
+
+        .fermer {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 20px;
+            cursor: pointer;
+            color: #FFF8F0;
+            transition: color 0.3s ease;
+        }
+
+        .fermer:hover {
+            color: #E63946;
+        }
+
+        .modale-contenu h1 {
+            color: #E63946;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modale-contenu input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            background-color: #1D1D1B;
+            color: #FFF8F0;
+            border: 1px solid #444;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .modale-contenu input:focus {
+            border-color: #E63946;
+        }
+
+        .modale-contenu input::placeholder {
+            color: #777;
+        }
+
+        .modale-contenu button {
+            width: 100%;
+            padding: 12px;
+            background-color: #E63946;
+            color: #FFF8F0;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .modale-contenu button:hover {
+            transform: scale(1.05);
+        }
+        .nariler{
+    margin-left: 0;
+}
+.nariler h2 {
+    margin-top: 10px;
+}
+
+.f h3{
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+.f p{
+    font-size: 15px;
+    opacity: 0.3;
+}
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <section class="bi">
+        <header>
+            <div class="logo">
+                <img src="nariler_fastfood_logo.svg" alt="">
+            </div>
+
+            <div class="main" style="margin-right: 10px;">
+                <a href="index.html">Acceuil</a>&nbsp;&nbsp;
+
+                <div class="dropdown">
+                    <a href="ctgories">Categories ▾</a>&nbsp;&nbsp;
+                    <div class="dropdown-menu">
+                        <a href="pizza.html">PIZZA</a>
+                        <a href="burger.html">BURGERS</a>
+                        <a href="tacos.html">TACOS</a>
+                        <a href="boissons.html">BOISSONS</a>
+                    </div>
+                </div>
+                <a href="menu.html">Menu</a>&nbsp;&nbsp;
+
+
+            <a href="panier (1).html" style="position: relative; display: inline-block;">
+  <i class="fa-solid fa-cart-shopping"></i>
+  <span id="compteur-panier" style="
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #E63946;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: none;
+    justify-content: center;
+    align-items: center;">
+  </span>
+</a>
+            </div>
+        </header>
+    </section>
+
+    <div class="txt" style="display: flex; gap: 20%;">
+        <h1>PIZZA</h1>
+        <h1>PIZZA</h1>
+        <h1>PIZZA</h1>
+    </div>
+
+
+    <section class="bg">
+
+
+        <main>
+
+
+
+            <div class="pizza">
+
+                <div class="card">
+                    <img src="Pizza-removebg-preview.png" alt="1">
+                    <h2>Pizza Margarita</h2>
+                    <P>1500  KMF</P>
+                </div>
+
+                <div class="card">
+                    <img src="pizza_2-removebg-preview.png" alt="2">
+                    <h2>Pizza 4 Fromages</h2>
+                    <P>2000 KMF</P>
+                </div>
+
+                <div class="card">
+                    <img src="pizza_3-removebg-preview.png" alt="3">
+                    <h2>Pizza Pepperoni</h2>
+                    <P>3000 KMF</P>
+                </div>
+            </div>
+
+
+            <div class="pizza-b">
+
+                <div class="card">
+                    <img src="Pizza-removebg-preview.png" alt="1">
+                    <h2>Pizza Royale</h2>
+                    <P>2500 KMF</P>
+                </div>
+
+                <div class="card">
+                    <img src="pizza_2-removebg-preview.png" alt="2">
+                    <h2>Pizza Végétarienne</h2>
+                    <P>18000 KMF</P>
+                </div>
+
+                <div class="card">
+                    <img src="pizza_3-removebg-preview.png" alt="3">
+                    <h2>Pizza Napolitaine</h2>
+                    <P>2200 KMF</P>
+                </div>
+
+            </div>
+
+
+        </main>
+    </section>
+
+
+
+    <footer>
+        <section class="f" style="display: flex;">
+
+            <div class="nariler">
+                <h2 style="color: gold; font-size: 60px;">NARILER</h2>
+                <p>le fast food qui vous rapproche des <br> meilleurs  saveurs ,  directement aux <br> Comores</p>
+            </div>
+
+            <div class="mission">
+                <h3>NOTRE MISSION </h3>
+                <p>
+                    Offrir des repas rapides, savoureux et accessibles à tous, <br>
+                    tout en garantissant une expérience dde commande simple et efficace.
+                </p>
+            </div>
+
+            <div class="contact">
+                <h3>CONTACT</h3>
+                <p>Email : .....@fastfood.com</p>
+                <p>Téléphone : +269 000 00 00</p>
+            </div>
+
+            <div class="inf" style="margin-top: 10px;">
+                <h3>INFORMATIONS </h3>
+                <P>Livraison : Rapide </P>
+                <p>le site est accessible 7j/7</p>
+                <p>Paiement: via Mvula ou Holo</p>
+            </div>
+
+
+        </section><br>
+
+        <hr  style="opacity: 0.3; margin-right: 90px; margin-left: 90px; "  >
+        <div class="footer-bottom" style= "text-align: center; margin-top: 20px; opacity: 0.3; ">
+            <small>
+                <p>&copy; 2026 Fastfood. Tous droits réservés .</p>
+            </small>
+        </div>
+    </footer>
+
+
+    <!-- modale formulaire -->
+
+
+    <div id="modale" class="modale">
+        <div class="modale-contenu">
+            <span class="fermer" onclick="fermerModale()">✕</span>
+            <input type="hidden" id="prix-produit">
+            <h1 style="font-size: 23px;">Commander 🛒</h1>
+            <input type="text" id="nom-produit" placeholder="Nom du produit" readonly>
+            <input type="text" placeholder="Nom et Prénom" required>
+            <input type="text" placeholder="Adresse" required>
+            <input type="number" placeholder="Votre numéro" required>
+            <input type="number" placeholder="Quantité" min="1" value="1">
+            <button type="button" onclick="confirmerCommande()">Commander </button>
+             <button type="button" onclick="ajouterPanier()">Ajouter au panier 🛒</button>
+        </div>
+    </div>
+
+  <!-- <script>
+  // ===== PANIER =====
+  function getPanier() {
+    return JSON.parse(localStorage.getItem('panier')) || [];
+  }
+
+  function savePanier(panier) {
+    localStorage.setItem('panier', JSON.stringify(panier));
+  }
+
+  function mettreAJourCompteur() {
+    let total = getPanier().reduce((acc, item) => acc + item.quantite, 0);
+    let compteur = document.getElementById('compteur-panier');
+    if (compteur) {
+      compteur.textContent = total;
+      compteur.style.display = total > 0 ? 'flex' : 'none';
+    }
+  }
+
+  function ajouterPanier() {
+    let nom = document.getElementById('nom-produit').value;
+    let quantite = parseInt(document.querySelector('input[placeholder="Quantité"]').value) || 1;
+    let panier = getPanier();
+    let existant = panier.find(item => item.nom === nom);
+
+    if (existant) {
+      existant.quantite += quantite;
+    } else {
+      panier.push({ nom: nom, quantite: quantite });
+    }
+
+    savePanier(panier);
+    mettreAJourCompteur();
+    fermerModale();
+    alert('✅ ' + nom + ' ajouté au panier !');
+  }
+
+  // ===== MODALE =====
+  document.querySelectorAll('.card img').forEach(img => {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', function () {
+      let nom = this.closest('.card').querySelector('h2').textContent;
+      document.getElementById('nom-produit').value = nom;
+      document.getElementById('modale').classList.add('active');
+    });
+  });
+
+  function fermerModale() {
+    document.getElementById('modale').classList.remove('active');
+  }
+
+  document.getElementById('modale').addEventListener('click', function (e) {
+    if (e.target === this) fermerModale();
+  });
+
+  function confirmerCommande() {
+    let nom = document.querySelector('input[placeholder="Nom et Prénom"]').value;
+    if (nom === '') {
+      alert('Veuillez remplir votre nom !');
+      return;
+    }
+    fermerModale();
+    alert('✅ Merci ' + nom + ' !\n\nVotre commande a bien été reçue.\nNotre livreur arrive dans quelques instants. 🛵🍔');
+  }
+
+  // Compteur au chargement
+  mettreAJourCompteur();
+</script> -->
+
+
+<script>
+  // ===== PANIER =====
+  function getPanier() {
+    return JSON.parse(localStorage.getItem('panier')) || [];
+  }
+
+  function savePanier(panier) {
+    localStorage.setItem('panier', JSON.stringify(panier));
+  }
+
+  function mettreAJourCompteur() {
+    let total = getPanier().reduce((acc, item) => acc + item.quantite, 0);
+    let compteur = document.getElementById('compteur-panier');
+    if (compteur) {
+      compteur.textContent = total;
+      compteur.style.display = total > 0 ? 'flex' : 'none';
+    }
+  }
+
+  function ajouterPanier() {
+    let nom = document.getElementById('nom-produit').value;
+    let prix = parseInt(document.getElementById('prix-produit').value) || 0;
+    let quantite = parseInt(document.querySelector('input[placeholder="Quantité"]').value) || 1;
+    let panier = getPanier();
+    let existant = panier.find(item => item.nom === nom);
+
+    if (existant) {
+      existant.quantite += quantite;
+    } else {
+      panier.push({ nom: nom, prix: prix, quantite: quantite });
+    }
+
+    savePanier(panier);
+    mettreAJourCompteur();
+    fermerModale();
+    alert('✅ ' + nom + ' ajouté au panier !');
+  }
+
+  // ===== MODALE =====
+  document.querySelectorAll('.card img').forEach(img => {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', function () {
+      let card = this.closest('.card');
+      let nom = card.querySelector('h2').textContent;
+      let prixText = card.querySelector('p').textContent;
+      let prix = parseInt(prixText.replace(/\D/g, '')) || 0;
+
+      document.getElementById('nom-produit').value = nom;
+      document.getElementById('prix-produit').value = prix;
+      document.getElementById('modale').classList.add('active');
+    });
+  });
+
+  function fermerModale() {
+    document.getElementById('modale').classList.remove('active');
+  }
+
+  document.getElementById('modale').addEventListener('click', function (e) {
+    if (e.target === this) fermerModale();
+  });
+
+  function confirmerCommande() {
+    let nom = document.querySelector('input[placeholder="Nom et Prénom"]').value;
+    if (nom === '') {
+      alert('Veuillez remplir votre nom !');
+      return;
+    }
+    fermerModale();
+    alert('✅ Merci ' + nom + ' !\n\nVotre commande a bien été reçue.\nNotre livreur arrive dans quelques instants. 🛵🍔');
+  }
+
+  // Compteur au chargement
+  mettreAJourCompteur();
+</script>
+
+
+</body>
+
+</html>

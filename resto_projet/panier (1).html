@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Panier - NARILER</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      font-family: Poppins;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1D1D1B;
+      color: #FFF8F0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    .bi {
+      background-color: #111110;
+      border-bottom: 1px solid #2E2E2E;
+      height: 90px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      padding: 0 20px;
+    }
+
+    .logo { width: 160px; }
+
+    a { color: white; text-decoration: none; margin-right: 30px; transition: color 0.3s ease; }
+    a:hover { color: gold; }
+
+    .dropdown { position: relative; display: inline-block; }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: white;
+      border-radius: 4px;
+      width: 150px;
+      z-index: 999;
+      flex-direction: column;
+    }
+
+    .dropdown:hover .dropdown-menu { display: flex; }
+    .dropdown-menu a { padding: 12px 16px; color: #1D1D1B; margin-right: 0; }
+    .dropdown-menu a:hover { color: gold; background: #f0f0f0; }
+
+    /* Icône panier avec compteur */
+    .panier-icon {
+      position: relative;
+      display: inline-block;
+    }
+
+    #compteur-panier {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: #E63946;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ===== MAIN ===== */
+    main {
+      flex: 1;
+      padding: 48px 20px;
+      max-width: 700px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    main h1 {
+      color: #E63946;
+      font-size: 28px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    /* ===== PANIER VIDE ===== */
+    .panier-vide {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .panier-vide i {
+      font-size: 60px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .panier-vide p {
+      color: #9E9E9E;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .panier-vide a button {
+      background: #E63946;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: Poppins;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .panier-vide a button:hover { transform: scale(1.05); }
+
+    /* ===== ITEMS DU PANIER ===== */
+    .panier-item {
+      background: #2E2E2E;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border: 0.5px solid #3E3E3E;
+    }
+
+    .panier-item-info h3 {
+      color: #FFF8F0;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .panier-item-info p {
+      color: #F4A261;
+      font-size: 14px;
+    }
+
+    .panier-item-droite {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .panier-item-prix {
+      color: #F4A261;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .btn-supprimer {
+      background: none;
+      border: none;
+      color: #E63946;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      padding: 4px 8px;
+    }
+
+    .btn-supprimer:hover { transform: scale(1.2); }
+
+    /* ===== TOTAL ===== */
+    .total-box {
+      background: #2E2E2E;
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      border: 0.5px solid #E63946;
+    }
+
+    .total-box span:first-child {
+      color: #9E9E9E;
+      font-size: 15px;
+    }
+
+    .total-box span:last-child {
+      color: #F4A261;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    /* ===== BOUTONS ===== */
+    .btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-vider {
+      flex: 1;
+      padding: 13px;
+      background: transparent;
+      border: 1px solid #E63946;
+      color: #E63946;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: Poppins;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-vider:hover {
+      background: #E63946;
+      color: white;
+    }
+
+    .btn-commander {
+      flex: 2;
+      padding: 13px;
+      background: #E63946;
+      border: none;
+      color: white;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: Poppins;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-commander:hover { transform: scale(1.03); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: black;
+      padding: 30px 40px 10px;
+    }
+
+    .f {
+      display: flex;
+      justify-content: center;
+      gap: 10%;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+
+    h3 { color: gold; margin-bottom: 8px; }
+    footer p { color: #9E9E9E; font-size: 13px; }
+
+    .footer-bottom {
+      text-align: right;
+      margin-top: 16px;
+      border-top: 0.5px solid #2E2E2E;
+      padding-top: 10px;
+    }
+
+    .footer-bottom p { color: #555; font-size: 12px; }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <section class="bi">
+    <header>
+      <div class="logo">
+        <a href="index.html"><img src="nariler_fastfood_logo.svg" alt="NARILER" width="80"></a>
+      </div>
+      <div class="main" style="margin-right: 10px;">
+        <a href="index.html">Accueil</a>
+        <div class="dropdown">
+          <a href="#">Catégories ▾</a>
+          <div class="dropdown-menu">
+            <a href="pizza.html">PIZZA</a>
+            <a href="burger.html">BURGERS</a>
+            <a href="tacos.html">TACOS</a>
+            <a href="boissons.html">BOISSONS</a>
+          </div>
+        </div>
+        <a href="menu.html">Menu</a>
+        <a href="panier.html" class="panier-icon">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="compteur-panier"></span>
+        </a>
+      </div>
+    </header>
+  </section>
+
+  <!-- MAIN -->
+  <main>
+    <h1>🛒 Mon Panier</h1>
+    <div id="contenu-panier"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <section class="f">
+      <div class="mission">
+        <h3>NOTRE MISSION :</h3>
+        <p>Offrir des repas rapides, savoureux et accessibles à tous,<br>
+        tout en garantissant une expérience de commande simple et efficace.</p>
+      </div>
+      <div class="contact">
+        <h3>CONTACT</h3>
+        <p>Email : .....@fastfood.com</p>
+        <p>Téléphone : +269 000 00 00</p>
+      </div>
+      <div class="inf">
+        <h3>INFORMATIONS :</h3>
+        <p>Livraison : Rapide</p>
+        <p>Le site est accessible 7j/7</p>
+        <p>Paiement : via Mvula ou Holo</p>
+      </div>
+    </section>
+    <div class="footer-bottom">
+      <p>&copy; 2026 NARILER Fast Food. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+
+
+  
+  <script>
+  // Fonctions panier
+  function getPanier() {
+    return JSON.parse(localStorage.getItem('panier')) || [];
+  }
+
+  function supprimerDuPanier(nom) {
+    let panier = getPanier().filter(item => item.nom !== nom);
+    localStorage.setItem('panier', JSON.stringify(panier));
+  }
+
+  function viderPanier() {
+    localStorage.removeItem('panier');
+  }
+
+  function mettreAJourCompteur() {
+    let total = getPanier().reduce((acc, item) => acc + item.quantite, 0);
+    let compteur = document.getElementById('compteur-panier');
+    if (compteur) {
+      compteur.textContent = total;
+      compteur.style.display = total > 0 ? 'flex' : 'none';
+    }
+  }
+</script>
+  <script>
+    function afficherPanier() {
+      let panier = getPanier();
+      let conteneur = document.getElementById('contenu-panier');
+
+      if (panier.length === 0) {
+        conteneur.innerHTML = `
+          <div class="panier-vide">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <p>Votre panier est vide !</p>
+            <a href="index.html"><button>Continuer mes achats</button></a>
+          </div>
+        `;
+        return;
+      }
+
+      let totalGeneral = 0;
+      let html = '';
+
+      panier.forEach(item => {
+        let sousTotal = item.prix * item.quantite;
+        totalGeneral += sousTotal;
+        html += `
+          <div class="panier-item">
+            <div class="panier-item-info">
+              <h3>${item.nom}</h3>
+              <p>Quantité : ${item.quantite} &nbsp;|&nbsp; ${item.prix} KMF / unité</p>
+            </div>
+            <div class="panier-item-droite">
+              <span class="panier-item-prix">${sousTotal} KMF</span>
+              <button class="btn-supprimer" onclick="supprimer('${item.nom}')">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="total-box">
+          <span>Total à payer</span>
+          <span>${totalGeneral} KMF</span>
+        </div>
+        <div class="btns">
+          <button class="btn-vider" onclick="vider()">🗑️ Vider le panier</button>
+          <button class="btn-commander" onclick="commander()">Commander maintenant 🛵</button>
+        </div>
+      `;
+
+      conteneur.innerHTML = html;
+    }
+
+    function supprimer(nom) {
+      supprimerDuPanier(nom);
+      afficherPanier();
+    }
+
+    function vider() {
+      if (confirm('Voulez-vous vider tout le panier ?')) {
+        viderPanier();
+        afficherPanier();
+      }
+    }
+
+    function commander() {
+      alert('✅ Votre commande a bien été envoyée !\n\nNotre livreur arrive dans quelques instants. 🛵🍔');
+      viderPanier();
+      afficherPanier();
+    }
+
+    afficherPanier();
+  </script>
+
+</body>
+</html>

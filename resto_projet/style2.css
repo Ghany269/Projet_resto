@@ -1,0 +1,458 @@
+* {
+    font-family: Poppins;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+
+body {
+    background: #1D1D1B;
+    margin: 0;
+    padding: 0;
+
+}
+
+p {
+    color: white;
+}
+
+h3 {
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+
+}
+
+a {
+    color: white;
+    text-decoration: none;
+    margin-right: 30px;
+
+}
+
+a:hover {
+    color: gold;
+}
+
+
+
+
+
+
+.logo {
+    width: 160px;
+    margin-left: 10px;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    border-radius: 0px;
+    width: 150px;
+    z-index: 999;
+    flex-direction: column;
+
+
+
+
+
+}
+
+.dropdown:hover .dropdown-menu {
+    display: flex;
+}
+
+.dropdown-menu a {
+    padding: 12px 16px;
+    color: #1D1D1B;
+    text-decoration: none;
+}
+
+.dropdown-menu a:hover {
+
+    color: gold;
+
+}
+
+
+/* style PIZZA */
+
+.pizza img {
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    width: 250px;
+}
+
+.pizza-b img {
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    width: 250px;
+}
+
+img:hover {
+    transform: scale(1.1);
+}
+
+.pizza {
+    display: flex;
+    width: 250px;
+    gap: 100%;
+    padding-top: 50px;
+    text-align: center;
+}
+
+.pizza-b {
+    display: flex;
+    width: 250px;
+    gap: 100%;
+    padding-top: 20px;
+    text-align: center;
+
+}
+
+.pizza-b h3 {
+    margin-bottom: 30px;
+}
+
+.pizza-b p {
+
+    margin-bottom: 40px;
+
+}
+
+h1 {
+    font-size: 60px;
+    color: gold;
+}
+
+h2 {
+    color: gold;
+
+}
+
+p {
+    color: white;
+
+}
+
+.txt h1 {
+    font-size: 60px;
+    position: relative;
+    animation: move 5s linear infinite;
+
+}
+
+@keyframes move {
+    from {
+        left: 100%;
+    }
+
+    to {
+        left: -100%;
+    }
+}
+
+.bg main {
+
+    margin-left: 20%;
+    margin-bottom: 0;
+    padding-bottom: 0;
+
+}
+
+/* style burger */
+
+.burger {
+    display: flex;
+    width: 250px;
+    gap: 100%;
+    margin-left: 20%;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.burger img {
+    width: 250px;
+    color: white;
+    border: 1px solid;
+    border: none;
+    margin-top: 70px;
+
+}
+
+.txt h1 {
+    position: relative;
+    animation: move 5s linear infinite;
+
+}
+
+@keyframes move {
+    from {
+        left: 100%;
+    }
+
+    to {
+        left: -100%;
+    }
+}
+
+/* style TACOS */
+
+h1 {
+    font-size: 90px;
+    color: gold;
+}
+
+.txt h1 {
+    position: relative;
+    animation: move 5s linear infinite;
+
+}
+
+@keyframes move {
+    from {
+        left: 100%;
+    }
+
+    to {
+        left: -100%;
+    }
+}
+
+.tacos {
+    display: flex;
+    width: 250px;
+    gap: 100%;
+    margin-left: 20%;
+    margin-top: 50px;
+    text-align: center;
+
+}
+
+.tacos img{
+    margin-top: 70px;
+}
+.tacos-b img{
+    margin-top: 70px;
+}
+
+
+
+.tacos-b {
+    display: flex;
+    width: 250px;
+    gap: 100%;
+    margin-left: 20%;
+    margin-top: 50px;
+    text-align: center;
+
+}
+
+.t1 h1 {
+    font-size: 30px;
+    color: gold;
+}
+
+.t2 h1 {
+    font-size: 30px;
+    color: gold;
+}
+
+.t3 h1 {
+    font-size: 30px;
+    color: gold;
+}
+
+p {
+    color: white;
+}
+
+/* BOISSONS */
+
+.boissons {
+      display: flex;
+    width: 250px;
+    gap: 100%;
+    margin-left: 20%;
+    margin-top: 50px;
+    text-align: center;
+    
+   
+
+
+}
+
+.boissons img {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    width: 250px;
+    margin-top: 70px;
+}
+
+/* footer */
+
+footer {
+    background-color: black;
+    
+}
+
+.f {
+    justify-content: center;
+    gap: 8%;
+    align-items: center;
+    
+    
+    
+}
+
+h3 {
+    color: gold;
+}
+
+/* background image sur header */
+
+.bi {
+
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(pexels-merkhat-amangeldinov-2301120-20313069.jpg);
+    background-position: center;
+    background-size: cover;
+    width: 100%;
+    height: 100px;
+
+}
+
+
+.modale {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modale.active {
+    display: flex;
+}
+
+.modale-contenu {
+    background-color: #2E2E2E;
+    border-radius: 20px;
+    padding: 40px;
+    width: 420px;
+    position: relative;
+    box-shadow: 0px 0px 30px rgba(230, 57, 70, 0.3);
+}
+
+.fermer {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 20px;
+    cursor: pointer;
+    color: #FFF8F0;
+    transition: color 0.3s ease;
+}
+
+.fermer:hover {
+    color: #E63946;
+}
+
+.modale-contenu h1 {
+    color: #E63946;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modale-contenu input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    background-color: #1D1D1B;
+    color: #FFF8F0;
+    border: 1px solid #444;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.modale-contenu input:focus {
+    border-color: #E63946;
+}
+
+.modale-contenu input::placeholder {
+    color: #777;
+}
+
+.modale-contenu button {
+    width: 100%;
+    padding: 12px;
+    background-color: #E63946;
+    color: #FFF8F0;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    margin-top: 8px;
+}
+
+.modale-contenu button:hover {
+    transform: scale(1.05);
+}
+
+
+.conteneur {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url(pexels-alleksana-7497253.jpg);
+    background-position: center;
+    background-size: cover;
+    width: 100%;
+    padding: 10px;
+         animation: zoomBg 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes zoomBg {
+        from {
+            background-size: 100%;
+        }
+
+        to {
+            background-size: 120%;
+        }
+    }
+
+    .nariler h2 {
+    margin-top: 10px;
+}
+
+.f h3{
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+.f p{
+    font-size: 15px;
+    opacity: 0.3;
+}
